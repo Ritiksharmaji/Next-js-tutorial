@@ -147,6 +147,58 @@ The old comparison said: "React is client-side, Next.js is server-side." That is
 
 </details>
 
+## Why React only builds components, and Next.js does the rest
+React has **one job**: build components and update the screen. It leaves the rest to you on purpose, so the same React can be used on a website, in a mobile app, or in one small part of a page.
+
+Next.js is made only for the web. So it can choose the other parts for you.
+
+Think of a restaurant. React is the **cook** who makes the dishes. Next.js is the **whole restaurant**: the cook, the menu, the kitchen and the waiters.
+
+| | A website needs | Only React | With Next.js |
+|---|---|---|---|
+| 1 | **Pages**: each URL opens a screen | Add a library, such as React Router | Create `app/about/page.js` and `/about` works |
+| 2 | **A server**: code that does not run in the browser | Build a separate backend, such as Express | Read the database in a component, or make an API with `route.js` |
+| 3 | **A build**: your code becomes small, ready files | Set up a tool, such as Vite | `npm run build` is already set up |
+| 4 | **Speed**: the page appears quickly | You do most of the work | Ready HTML, smaller images, only the code each page needs |
+| 5 | **Shared layout**: the same menu on every page | Set it up in your router | Create `layout.js` |
+| 6 | **Getting data** | `useEffect` + `fetch`, or a library | `await` it in the component |
+| 7 | **Cache**: keep data and use it again | Add a library, such as TanStack Query | `"use cache"` |
+| 8 | **Google and share previews** | Usually added in the browser, so some bots miss it | `metadata`, already in the HTML |
+| 9 | **Images and fonts** | Resize and prepare them yourself | `<Image>` and `next/font` |
+| 10 | **Loading, error and 404 screens** | Write and connect each one | `loading.js`, `error.js`, `not-found.js` |
+| 11 | **Saving a form** | Build an API, then call it | A Server Action: a function that runs on the server |
+
+React **can** have all of these. But you must choose, install and connect a tool for each one.
+
+**Example for row 5.** This menu is on every page, and it stays when you move between pages:
+
+```js
+// src/app/layout.js
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <nav>My Shop</nav>
+        {children}
+      </body>
+    </html>
+  );
+}
+```
+
+**Example for row 8.** The title is in the HTML before any JavaScript runs:
+
+```js
+// src/app/about/page.js
+export const metadata = { title: "About us" };
+
+export default function AboutPage() {
+  return <h1>We sell pens and notebooks</h1>;
+}
+```
+
+**In an interview, say:** "React is a library for building UI components. Next.js is a framework built on React. It adds routing, server rendering, data fetching, caching and optimization."
+
 **One line to remember:** React is the engine; Next.js is the whole car built around it.
 
 ---
