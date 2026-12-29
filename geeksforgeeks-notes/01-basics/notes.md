@@ -109,3 +109,94 @@ By hand: `npm install next react react-dom` + `src/app/layout.js` + `src/app/pag
 10. `src/app/layout.js`.
 
 </details>
+
+## Four ideas explained
+
+### Fast Refresh
+**When you save a file, the browser shows the change by itself, usually without losing what you typed or clicked.**
+
+Example: your counter shows `5`. You change the button text from "Add" to "Plus" and save.
+
+| | Counter after saving |
+|---|---|
+| Normal page reload | Back to `0` |
+| Fast Refresh | Still `5`, with the new text |
+
+- It works only with `npm run dev`, not on the live website.
+- Some edits still reset the counter, such as adding a new `useState`.
+
+### Short imports
+**`@/` means "start from the `src` folder".**
+
+```js
+import { getMenu } from "../../../lib/menu"; // long: count the folders
+import { getMenu } from "@/lib/menu";        // short: the same file
+```
+
+If you move your file to another folder, the long one breaks and the short one still works. The setting is in `jsconfig.json`. If the app has no `src` folder, `@/` starts from the main project folder. More: [Installing Next.js](03-installation.md).
+
+### Prerendered as static content
+**Next.js made the page's HTML during `npm run build`, before any visitor came.**
+
+Think of a shop with sandwiches made in the morning. Customers get one straight away.
+
+| Sign after a build | Meaning | Example |
+|---|---|---|
+| `○` | **Static**: made once at build, same for everyone | About page |
+| `◐` | **Partly static**: a ready frame, and some parts made later | Shop page with your cart |
+| `ƒ` | **Dynamic**: made for each request | An API that reads the login |
+
+More: [Static Site Generation](../04-rendering/02-static-site-generation.md).
+
+### cacheComponents
+**It is a setting that makes you decide, for slow or changing data: keep it, or get it fresh?**
+
+```js
+// next.config.mjs
+const nextConfig = { cacheComponents: true, partialPrefetching: true };
+export default nextConfig;
+```
+
+| Part of the page | What you write | When it is made |
+|---|---|---|
+| Heading, menu | Nothing | At build |
+| Product list, same for everyone | `"use cache"` | Made once, then used again for some time |
+| Your cart, different for each person | `<Suspense>` around it | Fresh for each visitor |
+
+```jsx
+<h1>My Shop</h1>            {/* static */}
+<Products />                {/* has "use cache" inside */}
+<Suspense fallback={<p>Loading cart...</p>}>
+  <Cart />                  {/* fresh for each visitor */}
+</Suspense>
+```
+
+If you choose neither for that kind of data, the build stops with an error. New apps have this setting on. A Next.js 15 app such as `app1` does not. More: [Caching](../09-performance-and-seo/07-caching.md).
+
+### How they fit together
+- **Fast Refresh** and **short imports** help you while you write code.
+- **Static content** and **cacheComponents** decide when a page is made.
+
+### Quick check
+Which one would you use for each of these?
+
+1. A "Contact us" page.
+2. A list of blog posts from a database.
+3. "Hello Ritik" after login.
+
+<details><summary>Answers</summary>
+
+1. Static. Write nothing extra.
+2. `"use cache"`. Everyone sees the same posts.
+3. `<Suspense>`. It is different for each person.
+
+</details>
+
+**One line to remember:** static is made before the visitor comes, cached is made once and used again, and Suspense is for fresh parts.
+
+## ======= noted by me 
+1) cacheComponents 
+2) fast Fast Refresh 
+3) short imports
+4) prerendered as static content
+5) 
