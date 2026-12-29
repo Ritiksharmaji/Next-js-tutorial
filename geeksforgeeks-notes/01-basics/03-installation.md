@@ -18,6 +18,46 @@ Example: `node -v` prints `v18.20.0`. Is that enough? **No.** Install a newer ve
 
 `npm` comes with Node.js, so there is nothing more to install.
 
+## Quick commands: a React app and a Next.js app
+
+| Step | Only React (with Vite) | Next.js |
+|---|---|---|
+| 1. Create | `npm create vite@latest my-react-app -- --template react` | `npx create-next-app@latest my-next-app` |
+| 2. Go into the folder | `cd my-react-app` | `cd my-next-app` |
+| 3. Install packages | `npm install` | Already done in step 1 |
+| 4. Start | `npm run dev` | `npm run dev` |
+| 5. Open | `http://localhost:5173` | `http://localhost:3000` |
+| First file to edit | `src/App.jsx` | `app/page.js` |
+
+**React app, to copy:**
+
+```bash
+npm create vite@latest my-react-app -- --template react
+cd my-react-app
+npm install
+npm run dev
+```
+
+**Next.js app, to copy:**
+
+```bash
+npx create-next-app@latest my-next-app
+cd my-next-app
+npm run dev
+```
+
+**Next.js with JavaScript and a `src` folder**, as in these notes:
+
+```bash
+npx create-next-app@latest my-next-app --js --src-dir
+```
+
+Then the first file is `src/app/page.js`.
+
+- **Vite** is a tool that starts and builds a React app. React has no such tool of its own.
+- Press `Ctrl + C` in the terminal to stop the app.
+- `npx create-react-app my-app` is the old React command. It is retired, so do not use it for a new project.
+
 ## Way 1: the tool (use this)
 
 ```bash
@@ -162,6 +202,7 @@ If a plugin only works with Webpack, `next dev --webpack` still uses it.
 
 ## Common mistakes
 - Using an old Node.js version.
+- Opening `localhost:3000` for a Vite app. Vite uses `5173`.
 - Mixing package managers. Two lock files (`package-lock.json` and `yarn.lock`) in one project cause trouble.
 - Installing only `next` and forgetting `react` and `react-dom`.
 - Forgetting the root layout in a hand-made app.
